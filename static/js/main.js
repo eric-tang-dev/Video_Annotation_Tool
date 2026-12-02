@@ -25,6 +25,7 @@ const STERILE_BREACH_COMMENTS = [
     "Sterile glove contamination",
     "Sterile equipment contamination",
     "Improper sterile package opening",
+    "Package Wrapper Overlap",
     "Sterile field contamination",
     "Sterile drape contamination",
     "Uncorrected contamination"
