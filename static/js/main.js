@@ -1760,6 +1760,8 @@ function setStepTypeFromForm(value) {
 
     const step = all_steps.find(item => item.id === active_step_id);
     if (!step || stepIsMissing(step)) return;
+    if (step.isSterileBreach || step.name === STERILE_BREACH_NAME) return;
+    if (step.isAllowanceStep || step.name === ALLOWANCE_STEP_NAME) return;
 
     const next = normalizeStepType(value);
     if (normalizeStepType(step.step_type) === next) return;
@@ -1770,14 +1772,21 @@ function setStepTypeFromForm(value) {
 
 function updateStepTypeFormUI() {
     const select = document.getElementById("inpStepType");
+    const group = document.getElementById("stepTypeGroup");
     if (!select) return;
 
     const step = all_steps.find(item => item.id === active_step_id);
     if (!step || !editFormOpen) return;
 
     const missing = stepIsMissing(step);
-    select.disabled = missing;
-    select.value = missing ? "" : (normalizeStepType(step.step_type) || "");
+    const isSterile = step.isSterileBreach || step.name === STERILE_BREACH_NAME;
+    const isAllowance = step.isAllowanceStep || step.name === ALLOWANCE_STEP_NAME;
+    const hideStepType = missing || isSterile || isAllowance;
+
+    if (group) group.style.display = hideStepType ? "none" : "";
+    select.disabled = hideStepType;
+    select.value = hideStepType ? "" : (normalizeStepType(step.step_type) || "");
+    if (hideStepType) step.step_type = null;
 }
 
 function updateMissingReasonUI() {
